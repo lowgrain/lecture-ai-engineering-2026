@@ -93,11 +93,18 @@ def make_quiz(lecture: int) -> str:
     lecture には講義の回数を整数で指定する。
     """
     # 指定された回の用語を集める
-    entries = [entry for entry in load_glossary() if entry["lecture"] == lecture]
+    glossary = load_glossary()
+    entries = [entry for entry in glossary if entry["lecture"] == lecture]
 
-    # 該当する用語がない場合
+    # 該当する用語がない場合は、指定可能な講義回を案内する
     if not entries:
-        return f"第{lecture}回の用語が見つかりませんでした。"
+        available = sorted({entry["lecture"] for entry in glossary})
+        available_text = "、".join(f"第{n}回" for n in available)
+        return (
+            f"第{lecture}回の用語が見つかりませんでした。"
+            f"指定可能な講義回は{available_text}です。"
+            "この中から講義回を指定してください。"
+        )
 
     # 用語をランダムに1つ選ぶ
     selected = random.choice(entries)
