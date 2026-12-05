@@ -372,9 +372,12 @@
 
 ## 片付け
 
-<!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
-     期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
-
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
+- 片付けの状況：済
 - `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+  Apply complete! Resources: 0 added, 0 changed, 36 destroyed.
+- state 用のバケットの削除：
+  バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。
+
+削除計画を `terraform plan -destroy -out=cleanup.tfplan` で作成し、削除対象を確認した後、`terraform apply cleanup.tfplan` を実行した。
+state 用のバケットについても、Versions 17件、DeleteMarkers 10件およびバケット本体の削除が完了した。
+AWS マネジメントコンソールで、S3、CloudFront、Lambda、API Gateway、Cognito、CloudWatch Logs に今回作成したリソースが残っていないことを確認した。
